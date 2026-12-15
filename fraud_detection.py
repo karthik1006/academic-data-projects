@@ -35,7 +35,7 @@ def load_ulb_csv(path):
     if missing or len(set(header)) != len(header):
         raise ValueError("Expected the ULB creditcard.csv schema (Time, V1–V28, Amount, Class).")
     data = np.loadtxt(path, delimiter=",", skiprows=1, usecols=[header.index(k) for k in ULB_COLUMNS],
-                      ndmin=2, encoding="utf-8-sig")
+                      ndmin=2, encoding="utf-8-sig", quotechar=chr(34))
     if not np.isfinite(data).all():
         raise ValueError("Transactions must contain only finite numeric values.")
     labels = data[:, -1]

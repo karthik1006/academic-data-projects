@@ -31,7 +31,7 @@ class FraudTests(unittest.TestCase):
         with TemporaryDirectory() as tmp:
             path = Path(tmp) / "creditcard.csv"
             with path.open("w", newline="") as stream:
-                writer = csv.writer(stream)
+                writer = csv.writer(stream, quoting=csv.QUOTE_ALL)
                 writer.writerow(ULB_COLUMNS)
                 for i in range(40):
                     writer.writerow([i, *([i % 5] * 28), 2.0 * i, int(i % 5 == 0)])
