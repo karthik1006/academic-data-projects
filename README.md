@@ -2,8 +2,8 @@
 
 Runnable portfolio reconstructions of two academic projects. This is newly
 written demonstration code, not a release of the original coursework or the
-original team application. All examples are synthetic; no real card, patient,
-or staff data is included.
+original team application. Included examples are synthetic. Real card data can
+be downloaded separately as described below; no card, patient, or staff data is committed.
 
 ## Credit Card Fraud Detection
 
@@ -19,6 +19,21 @@ evidence of production performance.
 python -m pip install -r requirements.txt
 python fraud_detection.py --rows 1200 --seed 42
 ```
+
+### Run with Kaggle’s ULB / Worldline dataset
+
+Download [Credit Card Fraud Detection](https://www.kaggle.com/datasets/mlg-ulb/creditcardfraud)
+from Kaggle and extract `creditcard.csv` in the project folder. Credit: the
+ULB Machine Learning Group and Worldline. Follow the license listed by Kaggle.
+The full CSV is about 151 MB and is not stored in Git.
+
+```sh
+python fraud_detection.py --csv creditcard.csv
+```
+
+This mode uses Time, V1–V28 and Amount as features and Class as the binary
+label. The report uses a stratified random holdout, not a future-period test,
+and does not reproduce scores from the original coursework.
 
 ## Hospital Management System: Data Integration
 

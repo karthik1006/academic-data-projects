@@ -1,8 +1,11 @@
+import csv
+from pathlib import Path
+from tempfile import TemporaryDirectory
 import unittest
 
 import numpy as np
 
-from fraud_detection import evaluate, transactions
+from fraud_detection import ULB_COLUMNS, evaluate, load_ulb_csv, transactions
 
 
 class FraudTests(unittest.TestCase):
@@ -23,6 +26,28 @@ class FraudTests(unittest.TestCase):
             self.assertEqual(sum(model["confusion_matrix"].values()), report["test_rows"])
             for metric in ("average_precision", "precision", "recall"):
                 self.assertTrue(0 <= model[metric] <= 1)
+
+    def test_ulb_csv_loader_and_evaluation(self):
+        with TemporaryDirectory() as tmp:
+            path = Path(tmp) / "creditcard.csv"
+            with path.open("w", newline="") as stream:
+                writer = csv.writer(stream)
+                writer.writerow(ULB_COLUMNS)
+                for i in range(40):
+                    writer.writerow([i, *([i % 5] * 28), 2.0 * i, int(i % 5 == 0)])
+            x, y = load_ulb_csv(path)
+            self.assertEqual(x.shape, (40, 30))
+            self.assertEqual(y.sum(), 8)
+            report = evaluate(csv_path=path)
+            self.assertFalse(report["synthetic"])
+            self.assertEqual(report["train_rows"] + report["test_rows"], 40)
+
+    def test_ulb_csv_rejects_wrong_schema(self):
+        with TemporaryDirectory() as tmp:
+            path = Path(tmp) / "creditcard.csv"
+            path.write_text("Amount,Class\n12,0\n")
+            with self.assertRaisesRegex(ValueError, "ULB creditcard.csv schema"):
+                load_ulb_csv(path)
 
 
 if __name__ == "__main__":
