@@ -1,0 +1,5 @@
+patient_id,name,birth_date
+ p001 ,Demo  Patient A,1992-03-12
+P002,Demo Patient B,1989-06-21
+P001,Demo Duplicate,1992-03-12
+P003,Demo Bad Date,1999-02-30
